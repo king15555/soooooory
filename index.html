@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>For My Dearest Liza | Soumili</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fef9f0 0%, #ffe9df 100%);
+      font-family: 'Inter', sans-serif;
+      color: #2c2418;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3e3d4;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d9b8a4;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c59f88;
+    }
+
+    /* floating hearts animation */
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-120px) rotate(15deg); opacity: 0; }
+    }
+    .floating-heart {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: floatHeart 5s linear forwards;
+      color: #f6a7c1;
+      text-shadow: 0 0 3px #fff3e6;
+    }
+
+    /* main container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* hero section with soft card */
+    .hero {
+      background: rgba(255, 250, 245, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 70px 70px 70px 40px;
+      padding: 3rem 2rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 245, 235, 0.9);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .nickname {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #c57b57, #e3a787, #f7c9b3);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.01em;
+      text-shadow: 2px 2px 20px rgba(197, 123, 87, 0.2);
+    }
+
+    .real-name {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #9b6e52;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+      border-top: 2px dashed #f0cfbf;
+      display: inline-block;
+      padding-top: 0.5rem;
+    }
+
+    .apology-badge {
+      background: #ffe1d4;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.7rem 2rem;
+      border-radius: 100px;
+      margin: 1.2rem auto 0;
+      font-weight: 500;
+      color: #b45a3a;
+      backdrop-filter: blur(2px);
+      font-size: 1.1rem;
+    }
+
+    /* message cards */
+    .message-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 3rem 0;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fffbf7;
+      border-radius: 48px;
+      padding: 2rem 1.8rem;
+      flex: 1;
+      min-width: 250px;
+      box-shadow: 0 15px 35px rgba(161, 109, 79, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      border: 1px solid #ffefe5;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 40px rgba(149, 92, 60, 0.12);
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      color: #e6aa8a;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #533e2e;
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      line-height: 1.5;
+      color: #6e5542;
+      font-size: 1rem;
+    }
+
+    /* special note zone - the apology letter */
+    .letter-box {
+      background: #ffffffea;
+      border-radius: 64px;
+      padding: 2.8rem 2.5rem;
+      margin: 2.5rem 0;
+      border-left: 12px solid #eebb99;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+
+    .letter-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: #c28662;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .letter-content {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #3f2d1f;
+    }
+
+    .letter-content p {
+      margin-bottom: 1.3rem;
+    }
+
+    .signature {
+      margin-top: 2rem;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #b57c5a;
+      border-top: 1px solid #f3d9cc;
+      padding-top: 1.5rem;
+    }
+
+    .promise-highlight {
+      background: #fff1e9;
+      border-radius: 28px;
+      padding: 1rem 1.6rem;
+      font-weight: 500;
+      color: #bc6f48;
+      display: inline-block;
+      margin: 1rem 0;
+    }
+
+    /* button / better version section */
+    .version-section {
+      text-align: center;
+      background: linear-gradient(120deg, #ffe4d6, #ffd9c7);
+      border-radius: 70px;
+      padding: 2.5rem 1.5rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .version-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #8f563a;
+      letter-spacing: -0.3px;
+    }
+
+    .better-badge {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .badge-item {
+      background: white;
+      border-radius: 100px;
+      padding: 0.5rem 1.4rem;
+      font-weight: 600;
+      color: #c28562;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-heart {
+      background: #b27755;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.8rem;
+      box-shadow: 0 8px 18px rgba(178, 119, 85, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-heart:hover {
+      background: #9f6142;
+      transform: scale(1.02);
+    }
+
+    /* forever pledge */
+    .forever {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      background: #f9ede5;
+      border-radius: 120px;
+      padding: 1.2rem 2rem;
+      margin: 2rem 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #613f2c;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #cbac95;
+      margin-top: 4rem;
+      border-top: 1px solid #f3dccf;
+      padding-top: 2rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 750px) {
+      .container {
+        padding: 1.5rem;
+      }
+      .nickname {
+        font-size: 3.5rem;
+      }
+      .letter-box {
+        padding: 1.8rem;
+      }
+      .hero {
+        padding: 2rem 1rem;
+      }
+      .card h3 {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* interactive particles */
+    .interactive-area {
+      text-align: center;
+      margin: 1rem 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Hero intro: LIZA + full name -->
+  <div class="hero">
+    <div class="nickname">LIZA 🌸</div>
+    <div class="real-name">SOUMILI BHOWMIK</div>
+    <div class="apology-badge">
+      <i class="fas fa-heart" style="color:#e38b6b;"></i> 
+      with all my heart, i'm sorry
+      <i class="fas fa-heart" style="color:#e38b6b;"></i>
+    </div>
+  </div>
+
+  <!-- message cards: reassurance & promise -->
+  <div class="message-grid">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>I'm here, always</h3>
+      <p>Through every sunrise and every little storm — my presence is your safe space, Liza. You never have to face anything alone.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-seedling"></i></div>
+      <h3>Growing for us</h3>
+      <p>Today's mistake became tomorrow's lesson. I’m dedicated to become stronger, kinder, and more patient — for you, Soumili.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+      <h3>My apology</h3>
+      <p>I'm deeply sorry for today. My actions didn’t match how much I treasure you. I promise to be more thoughtful, every single day.</p>
+    </div>
+  </div>
+
+  <!-- apology letter: sincere note from Rishi to Liza -->
+  <div class="letter-box">
+    <h2><i class="fas fa-feather-alt"></i> My Dearest Liza</h2>
+    <div class="letter-content">
+      <p>My love, today I failed to be the man you deserve. I replay the moments in my head and my heart aches — because hurting you is the last thing I ever want. You, Soumili, are the most precious person in my universe, and seeing you upset because of me breaks me.</p>
+      <p>I'm not here to make excuses. I'm here to say: <strong>I'm sorry, truly sorry</strong>. From the bottom of my heart. And sorry is just a word unless it's followed by change. So I'm making you a vow — starting this moment, every day I'll become a better version of myself. A version that listens more, understands deeper, and loves you the way you have always deserved.</p>
+      <div class="promise-highlight">
+        <i class="fas fa-check-circle"></i> You will see my better version, starting tomorrow.
+      </div>
+      <p>You are my home, Liza. My sweet Liza. And I'll spend every day making sure you feel cherished, secure, and endlessly loved. Thank you for being patient with me. I've got you, forever.</p>
+    </div>
+    <div class="signature">
+      — always yours, RISHI ❤️
+    </div>
+  </div>
+
+  <!-- Better version promise section -->
+  <div class="version-section">
+    <div class="version-title">💫 The better me, coming soon 💫</div>
+    <div class="better-badge">
+      <span class="badge-item"><i class="fas fa-comment-dots"></i> More patience</span>
+      <span class="badge-item"><i class="fas fa-heart"></i> Deeper tenderness</span>
+      <span class="badge-item"><i class="fas fa-clock"></i> Quality time</span>
+      <span class="badge-item"><i class="fas fa-smile"></i> Your happiness first</span>
+    </div>
+    <button class="btn-heart" id="extraLoveBtn"><i class="fas fa-heart-broken"></i> I promise you, Liza <i class="fas fa-heart"></i></button>
+    <div id="promiseMessage" style="margin-top: 18px; font-weight: 500; color: #a46747; min-height: 50px;"></div>
+  </div>
+
+  <!-- Forever & Always presence reassurance -->
+  <div class="forever">
+    <i class="fas fa-infinity" style="font-size: 1.8rem;"></i>
+    <span>I will always be here for you — in joy, in sorrow, in every ordinary moment.</span>
+    <i class="fas fa-heart" style="color: #e68a6e;"></i>
+  </div>
+
+  <footer>
+    <i class="fas fa-star-of-life"></i> For Liza, my light · With love, Rishi · <i class="fas fa-sun"></i> today, tomorrow, always
+  </footer>
+</div>
+
+<script>
+  // Extra floating hearts on load to set romantic tone
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerHTML = ['❤️', '🌸', '✨', '💖', '💗', '🌹'][Math.floor(Math.random() * 6)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.bottom = '-20px';
+    heart.style.fontSize = 1.2 + Math.random() * 1.5 + 'rem';
+    heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+    heart.style.opacity = 0.7 + Math.random() * 0.3;
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 5000);
+  }
+
+  // periodic gentle floating hearts
+  let heartInterval = setInterval(() => {
+    if (document.body) createHeart();
+  }, 900);
+
+  // also when clicking the "I promise you" button, show heartfelt message and create burst of hearts
+  const btn = document.getElementById('extraLoveBtn');
+  const msgDiv = document.getElementById('promiseMessage');
+
+  if (btn) {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      msgDiv.innerHTML = '<i class="fas fa-check-circle"></i> You have my word, Liza. I’ll become the best version of myself — for you, for us. I love you, Soumili. ❤️';
+      msgDiv.style.opacity = '0';
+      msgDiv.style.transform = 'translateY(5px)';
+      msgDiv.style.transition = 'all 0.3s ease';
+      setTimeout(() => {
+        msgDiv.style.opacity = '1';
+        msgDiv.style.transform = 'translateY(0)';
+      }, 10);
+      
+      // burst many hearts on promise click
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => createHeart(), i * 70);
+      }
+      // also show small vibration happiness
+      btn.style.transform = 'scale(0.98)';
+      setTimeout(() => { btn.style.transform = ''; }, 150);
+    });
+  }
+
+  // Add extra floating particles if user moves mouse (subtle)
+  document.addEventListener('mousemove', (e) => {
+    if (Math.random() > 0.97) {
+      const miniHeart = document.createElement('div');
+      miniHeart.classList.add('floating-heart');
+      miniHeart.innerHTML = '💞';
+      miniHeart.style.left = e.clientX + 'px';
+      miniHeart.style.top = e.clientY + 'px';
+      miniHeart.style.position = 'fixed';
+      miniHeart.style.fontSize = '1rem';
+      miniHeart.style.animationDuration = '2.5s';
+      miniHeart.style.opacity = '0.8';
+      document.body.appendChild(miniHeart);
+      setTimeout(() => miniHeart.remove(), 2500);
+    }
+  });
+
+  // add initial love note on console for fun
+  console.log("%c✨ For Liza — This website was made with all my love, Rishi. I'm sorry, and I'll do better. ✨", "color: #c28662; font-size: 16px; font-weight: bold;");
+  // disable heart interval after 60 seconds to keep performance but keep mouse effect
+  setTimeout(() => {
+    if (heartInterval) clearInterval(heartInterval);
+  }, 60000);
+
+  // additional small interactive: click anywhere on letter-box adds a gentle 'always there' indicator
+  const letterBox = document.querySelector('.letter-box');
+  if (letterBox) {
+    letterBox.addEventListener('click', () => {
+      const floatingMsg = document.createElement('div');
+      floatingMsg.innerText = '💌 I’m always here for you, Liza 💌';
+      floatingMsg.style.position = 'fixed';
+      floatingMsg.style.bottom = '30%';
+      floatingMsg.style.left = '50%';
+      floatingMsg.style.transform = 'translateX(-50%)';
+      floatingMsg.style.backgroundColor = '#fde9df';
+      floatingMsg.style.padding = '0.7rem 1.8rem';
+      floatingMsg.style.borderRadius = '50px';
+      floatingMsg.style.fontWeight = '600';
+      floatingMsg.style.color = '#b5613c';
+      floatingMsg.style.zIndex = '1000';
+      floatingMsg.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+      floatingMsg.style.fontFamily = "'Inter', sans-serif";
+      floatingMsg.style.backdropFilter = 'blur(8px)';
+      floatingMsg.style.border = '1px solid #ffcfbb';
+      floatingMsg.style.fontSize = '0.95rem';
+      document.body.appendChild(floatingMsg);
+      setTimeout(() => { floatingMsg.style.opacity = '0'; floatingMsg.style.transition = 'opacity 0.8s'; setTimeout(() => floatingMsg.remove(), 900); }, 1800);
+      createHeart();
+      createHeart();
+    });
+  }
+
+  // style for message counters (ensure no overflow)
+  window.addEventListener('load', () => {
+    // scroll to gently reveal elements
+    const elements = document.querySelectorAll('.card, .letter-box, .version-section');
+    elements.forEach((el, idx) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, idx * 120);
+    });
+    // set hero already visible
+    const hero = document.querySelector('.hero');
+    if(hero) {
+      hero.style.opacity = '0';
+      hero.style.transform = 'translateY(15px)';
+      hero.style.transition = 'opacity 0.7s ease';
+      setTimeout(() => {
+        hero.style.opacity = '1';
+        hero.style.transform = 'translateY(0)';
+      }, 100);
+    }
+  });
+  
+  // extra dynamic: show loving reminder every 35 secs if user is still on page
+  let reminderTimer = setTimeout(function remind() {
+    const notif = document.createElement('div');
+    notif.innerText = '🌷 Hey Liza, Rishi loves you more than words can say. 🌷';
+    notif.style.position = 'fixed';
+    notif.style.bottom = '20px';
+    notif.style.left = '20px';
+    notif.style.backgroundColor = '#fef0e8';
+    notif.style.padding = '0.6rem 1.2rem';
+    notif.style.borderRadius = '100px';
+    notif.style.fontSize = '0.8rem';
+    notif.style.boxShadow = '0 5px 15px rgba(0,0,0,0.05)';
+    notif.style.fontWeight = '500';
+    notif.style.color = '#ae6e4d';
+    notif.style.zIndex = '999';
+    notif.style.border = '1px solid #ffdfce';
+    notif.style.backdropFilter = 'blur(4px)';
+    document.body.appendChild(notif);
+    setTimeout(() => {
+      notif.style.opacity = '0';
+      notif.style.transition = 'opacity 0.6s';
+      setTimeout(() => notif.remove(), 700);
+    }, 4000);
+    reminderTimer = setTimeout(remind, 38000);
+  }, 15000);
+  
+  // cleanup potential timer if page gets hidden (not necessary but fine)
+  window.addEventListener('beforeunload', () => {
+    if (reminderTimer) clearTimeout(reminderTimer);
+    if (heartInterval) clearInterval(heartInterval);
+  });
+</script>
+</body>
+</html>
